@@ -361,7 +361,7 @@ jobs:
       - name: Install icon generator dependencies
         run: |
           cd tools
-          npm install
+          npm install --ignore-scripts
           cd ..
       - name: Install Puppeteer Chromium
         run: |
@@ -457,7 +457,7 @@ jobs:
           fi
       - name: Install dependencies
         if: steps.check-blueprints.outputs.has_blueprints == 'true'
-        run: npm install adm-zip node-fetch@2 puppeteer
+        run: npm install --ignore-scripts adm-zip node-fetch@2 puppeteer
       - name: Install Chromium for Puppeteer
         if: steps.check-blueprints.outputs.has_blueprints == 'true'
         run: npx puppeteer browsers install chrome
@@ -545,7 +545,7 @@ jobs:
           done
       - name: Install dependencies
         if: steps.check-bettermodel.outputs.has_bettermodel == 'true'
-        run: npm install adm-zip node-fetch@2 puppeteer
+        run: npm install --ignore-scripts adm-zip node-fetch@2 puppeteer
       - name: Install Chromium for Puppeteer
         if: steps.check-bettermodel.outputs.has_bettermodel == 'true'
         run: npx puppeteer browsers install chrome
